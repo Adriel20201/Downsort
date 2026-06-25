@@ -44,47 +44,54 @@ pip install watchdog
 
 ## 🚀 Como usar
 
-### Modo único (organiza uma vez e sai)
+### 👤 Iniciante: Menu interativo (recomendado)
+
+Dê dois cliques no **`Downsort.bat`** ou execute:
 
 ```cmd
-python downsort.py --once
+Downsort.bat
 ```
 
-### Modo monitor (fica vigiando em tempo real)
+Um menu colorido vai aparecer com as opções:
 
-```cmd
-python downsort.py
+```
+  ================================================
+  ||       DOWNSORT - Organizador de Downloads       ||
+  ||           v1.0 - github.com/Adriel20201          ||
+  ================================================
+
+  [ Python ]   Python 3.13.14
+  [ Watchdog ] 6.0.0
+  [ Status ]   Parado
+
+  ESCOLHA UMA OPCAO:
+
+    [1]  Monitorar Downloads  (tempo real)
+    [2]  Organizar uma vez     (executa e para)
+    [3]  Iniciar com Windows   (startup)
+    [4]  Ver categorias
+    [5]  Reparar instalacao
+
+    [0]  Sair
 ```
 
-Pressione `Ctrl + C` para parar.
+Se não tiver Python instalado, ele baixa e instala automaticamente!
 
-### Monitorar outra pasta
+### ⚡ Avançado: Linha de comando
 
 ```cmd
-python downsort.py "C:\Users\SeuNome\Desktop\MeusArquivos"
+python downsort.py --once            # organiza uma vez
+python downsort.py                    # monitora em tempo real
+python downsort.py "C:\MinhaPasta"   # monitora outra pasta
 ```
 
 ---
 
 ## 🔄 Iniciar com o Windows (rodar em segundo plano)
 
-Para o Downsort iniciar automaticamente quando o PC ligar:
+**No menu interativo:** escolha a opção `[3] Iniciar com Windows`.
 
-### Opção 1: Atalho na pasta Inicializar (simples)
-
-1. Pressione `Win + R`, digite `shell:startup` e dê Enter
-2. Crie um atalho para `pythonw.exe` com o argumento `downsort.py` apontando para a pasta do Downsort
-
-### Opção 2: Usando o Downsort.vbs (recomendado)
-
-1. Edite o arquivo `Downsort.vbs` e ajuste o caminho do Python se necessário:
-   ```vbs
-   ' Linha 3: ajuste para sua versão do Python
-   WshShell.Run """C:\Program Files\Python313\pythonw.exe"" downsort.py", 0, False
-   ```
-2. Pressione `Win + R`, digite `shell:startup` e dê Enter
-3. Copie o `Downsort.vbs` para dentro da pasta que abriu
-4. Pronto — vai iniciar escondido toda vez que ligar o PC
+Ou manualmente: abra `Downsort.bat` e selecione a opção 3. Ele vai criar um atalho na pasta de inicialização do Windows. A partir do próximo login, o Downsort vai iniciar escondido em segundo plano.
 
 Para verificar se está rodando: abra o Gerenciador de Tarefas e procure por `pythonw.exe`.
 
@@ -109,9 +116,13 @@ EXTENSIONS = {
 ```
 Downsort/
 ├── downsort.py       # Script principal
-├── Downsort.vbs      # Launcher invisível (opcional)
-├── requirements.txt  # Dependências
-└── README.md         # Este arquivo
+├── Downsort.bat      # Menu interativo (dê dois cliques)
+├── Downsort.ps1      # Menu em PowerShell (chamado pelo .bat)
+├── Downsort.vbs      # Launcher invisível (iniciar com Windows)
+├── _cats_helper.py   # Helper para exibir categorias
+├── requirements.txt  # Dependências (watchdog)
+├── .gitignore
+└── README.md
 ```
 
 ---
